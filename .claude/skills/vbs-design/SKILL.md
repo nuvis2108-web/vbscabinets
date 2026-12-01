@@ -129,6 +129,10 @@ Lead with, and give the most space to:
 
 Secondary (present, but lower in hierarchy): floating shelves, garage shelving, sliding panel doors.
 
+Owner decision 2026-12-01: homepage messaging (title, H1, hero) leads with **media walls, fireplace built-ins and closets**. Kitchens stay as an offered service but are not the lead. The two-tone kitchen photos show the owner's own home, not a client job: always caption them as "our own kitchen", never as a client project.
+
+Facts confirmed 2026-12-01: owner-operated since 2021; Google rating lives in `site.googleRating` (update from the Google profile, never round up). VBS has **no written warranty and no liability insurance** yet: never claim either.
+
 ## Conversion — Request a Quote
 
 - "Request a Quote" is the single primary action site-wide. It appears in the header, in the hero, after the project showcase, and as a dedicated quote section near the end of every page.

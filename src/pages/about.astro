@@ -1,0 +1,80 @@
+---
+// Facts here come from the owner (2026-12-01): owner-operated since 2021, CNC cutting outsourced to manufacturing partners.
+// No warranty or insurance is offered yet, so neither is mentioned. Add them only once they are real.
+import { Picture } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import QuoteCta from '@/components/QuoteCta.astro';
+import { site } from '@/data/site';
+import mediaWall from '@/assets/images/projects/black-media-wall-1.png';
+
+const expectations = [
+  { title: 'A rough price from photos', text: 'Send a few photos and rough measurements, and we’ll come back with a ballpark before anyone drives anywhere.' },
+  { title: 'A firm written quote', text: 'If the ballpark works for you, we measure the space and give you a clear, written project quote.' },
+  { title: 'One person start to finish', text: 'The person who measures your room is the person who designs, builds and installs it.' },
+  { title: 'A clean finish', text: 'We tidy up as we go and walk through the finished build with you before we leave.' },
+];
+---
+
+<BaseLayout
+  title="About VBS Closets & Cabinets | Owner-Operated Cabinetry in Hamilton"
+  description="VBS Closets & Cabinets is an owner-operated custom cabinetry shop in Hamilton, building media walls, built-ins and closets since 2021."
+>
+  <section class="section pt-10 md:pt-16" aria-labelledby="about-title">
+    <div class="container-site grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-6">
+        <p class="eyebrow">About</p>
+        <h1 id="about-title" class="text-display mt-4">A small shop that builds every job itself</h1>
+        <p class="text-lead mt-6 max-w-[56ch] text-muted">
+          {site.name} is an owner-operated cabinetry business based in {site.baseCity}. Since 2021 we’ve designed, built
+          and installed custom media walls, fireplace built-ins, closets and cabinetry for homes across{' '}
+          {site.baseCity}, Waterdown, Burlington and the GTA.
+        </p>
+        <p class="mt-6 max-w-[60ch]">
+          When you work with VBS, you deal with the owner from the first photos to the final install. Panels are cut on
+          professional CNC equipment through our manufacturing partners for clean, precise edges. Design, assembly and
+          installation are done by VBS.
+        </p>
+        <p class="mt-4 max-w-[60ch]">
+          Our clients rate us{' '}
+          <a href={site.googleProfile} class="font-semibold underline underline-offset-4 hover:text-accent" rel="noopener">
+            {site.googleRating.score} on Google
+          </a>{' '}
+          from {site.googleRating.count} reviews.
+        </p>
+      </div>
+      <div class="lg:col-span-6">
+        <figure>
+          <Picture
+            src={mediaWall}
+            formats={['avif', 'webp']}
+            fallbackFormat="jpg"
+            widths={[480, 720, 960, 1280]}
+            sizes="(min-width: 1180px) 560px, (min-width: 1024px) 48vw, 100vw"
+            alt="Black custom media wall by VBS with a fluted centre panel, arched shelving niches with integrated lighting and shaker lower cabinets"
+            loading="eager"
+            class="aspect-4/3 w-full rounded-md object-cover shadow-frame"
+          />
+          <figcaption class="mt-2 text-sm text-muted">A black media wall built and installed by VBS.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0" aria-labelledby="expect-title">
+    <div class="container-site">
+      <h2 id="expect-title" class="text-h2">What you can expect</h2>
+      <ul class="mt-12 grid gap-6 md:grid-cols-2">
+        {
+          expectations.map((item) => (
+            <li class="border-t border-line pt-6">
+              <h3 class="text-h4">{item.title}</h3>
+              <p class="mt-2 max-w-[48ch] text-muted">{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <QuoteCta />
+</BaseLayout>
