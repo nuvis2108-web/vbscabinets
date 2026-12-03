@@ -3,7 +3,7 @@
 // Behold from the browser: functions/api/instagram.ts fetches it at most every few hours and caches the result.
 
 /** Behold JSON feed URL, e.g. "https://feeds.behold.so/abc123". Empty = the feed grid stays hidden. */
-export const INSTAGRAM_FEED_URL = '';
+export const INSTAGRAM_FEED_URL = 'https://feeds.behold.so/bqjefA0v3QyHeChTj3D8';
 
 /** How long the trimmed feed is cached at Cloudflare's edge. 6 hours ≈ 120 Behold requests a month per location. */
 export const INSTAGRAM_CACHE_SECONDS = 6 * 60 * 60;
