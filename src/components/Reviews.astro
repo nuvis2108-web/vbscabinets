@@ -35,9 +35,22 @@ const starPath = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6
                   </svg>
                 ))}
               </p>
-              <blockquote class="mt-4 flex-1">
-                <p class="max-w-[60ch]">{review.text}</p>
-              </blockquote>
+              <div class="mt-4 flex-1">
+                <blockquote class="max-h-[11.2rem] space-y-4 overflow-hidden" data-review-text>
+                  {review.text.split(/\n\s*\n/).map((paragraph) => (
+                    <p class="max-w-[60ch]">{paragraph}</p>
+                  ))}
+                </blockquote>
+                <button
+                  type="button"
+                  class="mt-2 min-h-11 text-sm font-semibold underline underline-offset-4 hover:text-accent"
+                  aria-expanded="false"
+                  data-review-toggle
+                  hidden
+                >
+                  Read more
+                </button>
+              </div>
               <p class="mt-6 text-sm">
                 <span class="font-semibold">{review.name}</span>
                 {review.project && <span class="text-muted"> · {review.project}</span>}
@@ -50,3 +63,18 @@ const starPath = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6
     </section>
   )
 }
+
+<script>
+  // Long reviews start clamped; a Read more button appears only on the ones that are cut off.
+  document.querySelectorAll<HTMLElement>('[data-review-text]').forEach((text) => {
+    const button = text.parentElement?.querySelector<HTMLButtonElement>('[data-review-toggle]');
+    if (!button || text.scrollHeight <= text.clientHeight + 2) return;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') === 'true';
+      text.classList.toggle("max-h-[11.2rem]", open);
+      button.setAttribute('aria-expanded', String(!open));
+      button.textContent = open ? 'Read more' : 'Show less';
+    });
+  });
+</script>
