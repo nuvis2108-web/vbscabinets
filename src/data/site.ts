@@ -14,6 +14,8 @@ export const site = {
   instagram: { handle: '@vbsclosetscabinets', url: 'https://www.instagram.com/vbsclosetscabinets/' },
   /** Google Business Profile (Maps CID link). */
   googleProfile: 'https://www.google.com/maps?cid=9080133752743345333',
+  /** Real figures from the Google Business Profile. Update both numbers when new reviews come in. Never round up. */
+  googleRating: { score: '5.0', count: 10 },
   baseCity: 'Hamilton',
   /** The one service-area list. Every page reads from here so the towns never drift apart. */
   towns: serviceTowns,
@@ -28,6 +30,7 @@ export const nav = [
   { label: 'Services', href: '/#services' },
   { label: 'Process', href: '/#process' },
   { label: 'Service area', href: '/#service-area' },
+  { label: 'About', href: '/about' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
 ] as const;

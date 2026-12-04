@@ -11,10 +11,10 @@ import { site } from '@/data/site';
   <div class="container-site grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
     <div class="lg:col-span-6">
       <p class="eyebrow hero-in" style="--i: 0">Custom millwork · {site.baseCity}</p>
-      <h1 id="hero-title" class="text-display hero-in mt-4" style="--i: 1">Cabinetry and built-ins, made to fit your room.</h1>
+      <h1 id="hero-title" class="text-display hero-in mt-4" style="--i: 1">Custom media walls, closets and built-ins in Hamilton</h1>
       <p class="text-lead hero-in mt-6 max-w-[46ch] text-muted lg:mt-8" style="--i: 2">
-        Kitchens, closets, media walls and fireplace built-ins — planned with you, then built and installed by VBS
-        for homes across {site.baseCity} and the GTA.
+        Media walls, fireplace built-ins, closets and custom cabinetry — planned with you, then built and installed by
+        VBS for homes across {site.baseCity}, Waterdown, Burlington and the GTA.
       </p>
       <div class="hero-in mt-8 lg:mt-10 flex flex-col gap-4 sm:flex-row" style="--i: 3" data-hides-action-bar>
         <a href={site.quote.href} class="btn btn-primary">Request a Free Quote</a>
@@ -23,6 +23,12 @@ import { site } from '@/data/site';
           <Icon name="arrow-right" size={20} class="btn-arrow" />
         </a>
       </div>
+      <p class="hero-in mt-6 text-sm text-muted" style="--i: 4">
+        <a href={site.googleProfile} class="font-semibold text-ink underline underline-offset-4 hover:text-accent" rel="noopener">
+          Rated {site.googleRating.score} on Google
+        </a>{' '}
+        from {site.googleRating.count} reviews
+      </p>
     </div>
 
     <div class="lg:col-span-6">

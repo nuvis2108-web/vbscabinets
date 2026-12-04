@@ -8,6 +8,7 @@ const staticPages = [
   { path: '/', changefreq: 'monthly', priority: '1.0' },
   ...services.map((s) => ({ path: `/${s.slug}`, changefreq: 'monthly', priority: '0.9' })),
   { path: '/contact', changefreq: 'yearly', priority: '0.8' },
+  { path: '/about', changefreq: 'yearly', priority: '0.6' },
   { path: '/blog', changefreq: 'weekly', priority: '0.7' },
   { path: '/privacy', changefreq: 'yearly', priority: '0.2' },
 ];

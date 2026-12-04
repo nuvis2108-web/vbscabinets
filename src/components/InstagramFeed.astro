@@ -1,0 +1,106 @@
+---
+// Latest Instagram posts, loaded from /api/instagram only when the section scrolls near view.
+// Posts come straight from @vbsclosetscabinets, so they are labelled as Instagram posts, not as a project gallery.
+import Icon from '@/components/Icon.astro';
+import { site } from '@/data/site';
+import { INSTAGRAM_MAX_POSTS } from '@/lib/instagram';
+---
+
+<section id="instagram" class="section" aria-labelledby="instagram-title" data-instagram>
+  <div class="container-site">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between" data-reveal>
+      <div class="max-w-2xl">
+        <p class="eyebrow">On Instagram</p>
+        <h2 id="instagram-title" class="text-h2 mt-4">Latest from the shop</h2>
+        <p class="text-lead mt-4 text-muted">New builds, installs and details, posted as we go.</p>
+      </div>
+      <a href={site.instagram.url} target="_blank" rel="noopener" class="btn btn-outline self-start md:self-auto">
+        <Icon name="instagram" size={20} />
+        Follow {site.instagram.handle}
+      </a>
+    </div>
+
+    <ul class="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6" data-instagram-grid hidden>
+      {
+        Array.from({ length: INSTAGRAM_MAX_POSTS }, () => (
+          <li hidden>
+            <a
+              target="_blank"
+              rel="noopener"
+              class="group relative block overflow-hidden rounded-md bg-line"
+              data-instagram-link
+            >
+              <img
+                alt=""
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                class="aspect-square w-full object-cover transition-transform duration-(--dur-slow) ease-out-quint motion-safe:group-hover:scale-[1.03]"
+                data-instagram-image
+              />
+              <span
+                class="absolute right-2 bottom-2 rounded-sm bg-paper px-2 py-1 text-xs font-semibold text-ink"
+                data-instagram-video
+                hidden
+              >
+                Video
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  type Post = { permalink: string; image: string; width: number; height: number; alt: string; isVideo: boolean };
+
+  const section = document.querySelector<HTMLElement>('[data-instagram]');
+  const grid = section?.querySelector<HTMLElement>('[data-instagram-grid]');
+
+  const load = async () => {
+    if (!grid) return;
+    try {
+      const response = await fetch('/api/instagram');
+      if (!response.ok) return;
+      const { posts } = (await response.json()) as { posts: Post[] };
+      if (!Array.isArray(posts) || posts.length === 0) return;
+
+      const items = grid.querySelectorAll<HTMLLIElement>('li');
+      posts.slice(0, items.length).forEach((post, i) => {
+        const item = items[i];
+        const link = item.querySelector<HTMLAnchorElement>('[data-instagram-link]')!;
+        const image = item.querySelector<HTMLImageElement>('[data-instagram-image]')!;
+        link.href = post.permalink;
+        link.setAttribute('aria-label', `Open on Instagram: ${post.alt}`);
+        image.src = post.image;
+        image.width = post.width;
+        image.height = post.height;
+        image.alt = post.alt;
+        item.querySelector<HTMLElement>('[data-instagram-video]')!.hidden = !post.isVideo;
+        item.hidden = false;
+      });
+      grid.hidden = false;
+    } catch {
+      // No feed: the section keeps its Follow button only.
+    }
+  };
+
+  if (section && grid) {
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            load();
+          }
+        },
+        { rootMargin: '600px 0px' },
+      );
+      observer.observe(section);
+    } else {
+      load();
+    }
+  }
+</script>

@@ -76,7 +76,7 @@ export const services: Service[] = [
     serviceType: 'Custom cabinetry',
     seoTitle: 'Custom Cabinets & Kitchen Cabinetry in Hamilton | VBS',
     metaDescription:
-      'Custom kitchen cabinets, pantry storage and laundry cabinetry built to fit your room. Based in Hamilton, building for homes in Burlington, Waterdown, Oakville, Milton and the GTA.',
+      'Custom pantry, laundry, mudroom and kitchen cabinetry built to fit. Owner-operated shop serving Hamilton, Waterdown, Burlington and nearby.',
     eyebrow: 'Custom cabinetry · Hamilton',
     h1: 'Custom cabinets and kitchen cabinetry in Hamilton',
     lead: 'Kitchen cabinets, islands, pantries and storage cabinetry, designed around your layout and built to fit the space exactly.',
@@ -87,7 +87,7 @@ export const services: Service[] = [
     hero: {
       src: kitchenFront,
       alt: 'Two-tone kitchen by VBS with white shaker upper cabinets, navy lower cabinets, quartz counters and a navy island with vertical wood slats and three stools',
-      caption: 'Two-tone custom kitchen by VBS: white shaker uppers, navy lowers and a slatted island.',
+      caption: 'Our own kitchen, designed and built by VBS: white shaker uppers, navy lowers and a slatted island.',
     },
     offerings: [
       { title: 'Kitchen cabinets', text: 'Full kitchens or a new run of uppers and lowers, built to your layout and ceiling height.' },
@@ -140,7 +140,7 @@ export const services: Service[] = [
     serviceType: 'Custom closets',
     seoTitle: 'Custom Closets in Hamilton & Burlington | VBS',
     metaDescription:
-      'Custom walk-in and reach-in closets, drawers, shelving and sliding closet doors. Based in Hamilton, building for homes in Burlington, Waterdown, Oakville, Milton and the GTA.',
+      'Custom walk-in and reach-in closets built to fit. Owner-operated shop serving Hamilton, Waterdown, Burlington and the west GTA. Free quotes from photos.',
     eyebrow: 'Custom closets · Hamilton',
     h1: 'Custom closets in Hamilton, Burlington and the west GTA',
     lead: 'Walk-in and reach-in closets planned around what you actually own, with shelving, hanging space, drawers and doors built to fit.',
@@ -212,7 +212,7 @@ export const services: Service[] = [
     serviceType: 'Media wall and TV wall installation',
     seoTitle: 'Custom Media Walls & TV Walls in Hamilton | VBS',
     metaDescription:
-      'Custom media walls and TV wall units with fluted panels, shelving, lighting and fireplace surrounds. Built and installed in Hamilton, Burlington, Waterdown, Oakville, Milton and the GTA.',
+      'Custom media walls and TV walls with fluted panels, lighting and fireplace surrounds. Built and installed in Hamilton, Waterdown and Burlington.',
     eyebrow: 'Media walls · Hamilton',
     h1: 'Custom media walls and TV walls in Hamilton',
     lead: 'A built-in TV wall with storage, shelving and lighting, designed for your room, your TV and your equipment.',
@@ -284,7 +284,7 @@ export const services: Service[] = [
     serviceType: 'Custom built-ins',
     seoTitle: 'Fireplace Built-Ins & Custom Built-Ins in Hamilton | VBS',
     metaDescription:
-      'Custom fireplace built-ins, benches, storage walls and floating shelves, designed around your room. Based in Hamilton, building for homes in Burlington, Waterdown, Oakville, Milton and the GTA.',
+      'Fireplace built-ins, window benches, storage walls and floating shelves, made to fit your room. Serving Hamilton, Waterdown and Burlington.',
     eyebrow: 'Built-ins · Hamilton',
     h1: 'Fireplace built-ins and custom built-ins in Hamilton',
     lead: 'Shelving, cabinets and benches built into the room itself, around fireplaces, windows and awkward walls.',
